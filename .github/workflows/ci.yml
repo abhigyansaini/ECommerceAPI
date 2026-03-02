@@ -1,0 +1,30 @@
+name: Build & Test
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    name: Build & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore ECommerceAPI.sln
+
+      - name: Build solution
+        run: dotnet build ECommerceAPI.sln --no-restore --configuration Release
+
+      - name: Run unit tests
+        run: dotnet test ECommerce.UnitTests --no-build --configuration Release --verbosity normal

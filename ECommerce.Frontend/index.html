@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexGen Store | Premium ECommerce</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Dynamic Background Elements -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <a href="#" class="logo">NexGen<span>Store</span></a>
+            <div class="nav-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#products">Products</a>
+                <a href="#categories">Categories</a>
+            </div>
+            <div class="nav-actions">
+                <button class="cart-btn" id="openCartBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button class="btn btn-outline" id="loginBtn">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <span class="badge">New Collection 2026</span>
+                <h1>Discover The <span>Future</span> Of Tech</h1>
+                <p>Elevate your lifestyle with our premium, cutting-edge products designed for the next generation.</p>
+                <div class="hero-actions">
+                    <a href="#products" class="btn btn-primary">Shop Now</a>
+                    <a href="#categories" class="btn btn-secondary">Explore Categories</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- A placeholder abstract tech element -->
+                <div class="floating-tech-card">
+                    <div class="tech-card-inner">
+                        <div class="tech-chip"></div>
+                        <div class="tech-lines"></div>
+                        <div class="tech-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Content Area -->
+        <section id="products" class="section products-section">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <div class="filters">
+                    <!-- Categories will be injected here -->
+                    <select id="categoryFilter" class="glass-input">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid" id="productGrid">
+                <!-- Products will be injected here via JS -->
+                <div class="loader">Loading products...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal glass-panel side-panel">
+            <div class="modal-header">
+                <h3>Your Cart</h3>
+                <button class="close-btn" id="closeCartBtn">&times;</button>
+            </div>
+            <div class="modal-body" id="cartItems">
+                <p class="empty-state">Your cart is empty.</p>
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotalValue">$0.00</span>
+                </div>
+                <button class="btn btn-primary full-width" id="checkoutBtn" disabled>Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal glass-panel center-panel">
+            <div class="modal-header">
+                <h3 id="authTitle">Welcome Back</h3>
+                <button class="close-btn" id="closeAuthBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="authError" class="alert error hidden"></div>
+                <form id="authForm">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="authEmail" class="glass-input" required placeholder="name@example.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="authPassword" class="glass-input" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width" id="authSubmitBtn">Login</button>
+                </form>
+                <p class="auth-switch">Don't have an account? <a href="#" id="toggleAuthMode">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

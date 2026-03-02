@@ -1,0 +1,66 @@
+## .NET / ASP.NET Core
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.idea/
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# User-specific files
+*.rsuser
+*.user
+*.suo
+*.userprefs
+
+## Secrets & Environment Variables - NEVER COMMIT THESE
+**/appsettings.Production.json
+**/appsettings.Local.json
+.env
+.env.*
+!.env.example
+
+## Docker
+# Uncomment if you don't want to track docker-compose overrides
+# docker-compose.override.yml
+
+## Node / Frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dist/
+.cache/
+
+## OS files
+.DS_Store
+Thumbs.db
+desktop.ini
